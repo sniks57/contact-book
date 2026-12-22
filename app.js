@@ -1,37 +1,3 @@
-// 1. Модель данных контакта (Model)
-class Contact {
-  constructor({ id = Date.now().toString(), name, phone, email = '', group = 'Прочее', note = '', createdAt = Date.now() }) {
-    this.id = id;
-    this.name = name.trim();
-    this.phone = phone.trim();
-    this.email = email.trim();
-    this.group = group;
-    this.note = note.trim();
-    this.createdAt = createdAt;
-  }
-}
-
-// 2. Модуль локального хранения (Storage Service)
-const StorageService = {
-  KEY: 'hexlet_contacts_db',
-  load() {
-    try {
-      const raw = localStorage.getItem(this.KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (e) {
-      console.error('Ошибка чтения localStorage:', e);
-      return [];
-    }
-  },
-  save(contacts) {
-    try {
-      localStorage.setItem(this.KEY, JSON.stringify(contacts));
-    } catch (e) {
-      console.error('Ошибка записи в localStorage:', e);
-    }
-  }
-};
-
 // 3. Валидация данных
 function validateContact({ name, phone, email }) {
   if (!name || name.trim().length < 2) return 'Введите корректное ФИО (минимум 2 символа).';

@@ -1,4 +1,4 @@
-// 2. Модуль локального хранения (Storage Service)
+// Модуль локального хранения (Storage Service)
 export const StorageService = {
   KEY: 'hexlet_contacts_db',
   load() {

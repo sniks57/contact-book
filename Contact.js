@@ -1,4 +1,4 @@
-// 1. Модель данных контакта (Model)
+// Модель данных контакта (Model)
 export class Contact {
   constructor({ id = Date.now().toString(), name, phone, email = '', group = 'Прочее', note = '', createdAt = Date.now() }) {
     this.id = id;

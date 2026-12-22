@@ -1,15 +1,11 @@
-// 3. Валидация данных
-function validateContact({ name, phone, email }) {
-  if (!name || name.trim().length < 2) return 'Введите корректное ФИО (минимум 2 символа).';
-  const phoneRegex = /^[\d\s\+\-\(\)]{6,20}$/;
-  if (!phone || !phoneRegex.test(phone.trim())) return 'Введите корректный номер телефона.';
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return 'Некорректный формат Email.';
-  return null;
-}
+import { Contact } from './Contact.js';
+import { StorageService } from './StorageService.js';
+import { validateContact, escapeHtml } from './validator.js';
 
-// 4. Состояние приложения и CRUD-логика
+// Состояние приложения
 let contacts = StorageService.load();
 
+// Элементы DOM
 const form = document.getElementById('contact-form');
 const listEl = document.getElementById('contacts-list');
 const counterEl = document.getElementById('contacts-counter');
@@ -41,13 +37,7 @@ function getProcessedContacts() {
     });
 }
 
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-// Отрисовка DOM
+// Отрисовка списка контактов
 function render() {
   const items = getProcessedContacts();
   counterEl.textContent = `Всего: ${contacts.length}`;
@@ -83,7 +73,7 @@ function render() {
   });
 }
 
-// Обработка отправки формы (Создание / Обновление)
+// Добавление и редактирование контакта
 form.addEventListener('submit', e => {
   e.preventDefault();
   const id = document.getElementById('contact-id').value;
@@ -117,7 +107,7 @@ form.addEventListener('submit', e => {
   render();
 });
 
-// Делегирование событий для кнопок редактирования и удаления
+// Удаление и заполнение формы для редактирования
 listEl.addEventListener('click', e => {
   const btn = e.target.closest('button');
   if (!btn) return;
@@ -155,5 +145,5 @@ searchInput.addEventListener('input', render);
 filterGroup.addEventListener('change', render);
 sortSelect.addEventListener('change', render);
 
-// Инициализация при загрузке
+// Первый запуск
 render();
